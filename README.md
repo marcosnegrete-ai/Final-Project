@@ -1,65 +1,69 @@
-Rough Idea：
+# STAT 156 Final Project
 
-Introduction: (Peishan)
+## Project Overview
 
-Data: (Marcos)
+This project reproduces and extends selected findings from
+Bertrand and Mullainathan (2004), "Are Emily and Greg More
+Employable Than Lakisha and Jamal?"
 
-Share same original dataset + same data-cleaning rule (Download official data, check variables, complete basic cleaning, and perform the statistical summary for Table 3?)
-Original data
-Cleaning scripts
-Cleaning data
-Codebook with cleaning notes
+We reproduce the original study's Table 1 and Table 4,
+Panel A, and conduct three additional causal inference
+analyses: Lin's regression adjustment, AIPW estimation,
+and heterogeneous treatment effects by resume quality.
 
-Replication:
+## Data
 
-Identification method and why: Explain Randomized Field Experiment
+- Original dataset: `Stat 156 Project Data.csv`
+- Cleaned dataset: `data/cleaned_data_with_adid.csv`
+- Observations: 4,870
+- Retained variables: 17
+- Job advertisement clusters: 1,323
 
-Assumptions classification: Explain random assignment, potential outcomes, interference, and identification conditions. (I think we both need to check identification, assumptions, balance and robustness?)
+## Reproducing the Results
 
-Main results:
-Q: Does a White-sounding name increase the probability of receiving a callback?
-Table1 - Callback Rates by Race (Peishan?)
+Run the following commands from the repository root.
 
-Q: Does resume quality change the callback gap between name groups?
-Table4 - Resume Quality (Marcos?)
+Required R packages: `sandwich` and `lmtest`.
 
-Table2 Additional? - Employer-Level Callbacks (TBD)
+```bash
+Rscript code/prepare_data_with_adid.R
+Rscript code/create_dataset_summary.R
+Rscript code/table1_replication.R
+Rscript code/table1_balance_check.R
+Rscript code/table1_cluster_robust.R
+Rscript code/lin_regression_adjustment.R
+Rscript code/aipw_table1.R
+Rscript code/table4_panelA_replication.R
+Rscript code/table4_hte_reanalysis.R
+Rscript code/table4_robustness_balance.R
+```
 
-Re-analysis: 
+Run the Lin script before AIPW because the AIPW script
+uses the saved Lin comparison results.
 
-Q: Does adjusting for resume characteristics change the estimated effect of name assignment on callbacks?
-Analysis1 - Covariate-adjusted ATE (Lin's Regression Adjustment) (Peishan)
-- Compare the unadjusted and adjusted estimates in Table 1 of the original paper.
+## Results
 
-Q: Is the estimated average causal effect consistent across different estimators?
-Analysis2 - Doubly Robust / AIPW Estimation (TBD)
+Output tables are saved in `results/tables/`.
 
-Q: Is the causal effect of a White-sounding name larger among higher-quality resumes?
-Analysis3 - Heterogeneous Treatment Effects (HTE) (TBD)
-- Relate to Table4
+Main findings:
 
-Conclusion
+- Unadjusted callback advantage: 3.20 percentage points.
+- Lin-adjusted ATE: 3.10 percentage points.
+- AIPW ATE: 3.11 percentage points.
+- Racial-name callback gap, low-quality resumes: 2.31 pp.
+- Racial-name callback gap, high-quality resumes: 4.09 pp.
 
-Presentation
-Planning time: 
-Introduction:  2~3min (Peishan)
-Data:  2~3min (Marcos)
-Replication:  Total 8min (Each one explain one table ~4min)
-Re-analysis:  Total 9~10min (Each 4~5min)
-Conclusion:  2~3min (TBD)
+The estimated HTE interaction is not statistically
+significant at the 5% level in either specification.
 
-Slide content: Each person prepares the slidesfor their assigned section and records their own part; then, the team reviews the presentation as a whole to ensure it flows coherently.
+## Statistical Inference
 
+Standard errors for the main regression analyses
+are clustered by job advertisement.
 
-Paper content:
-we can use Jupyter + github to work on the final report, we can each edit one
-file, and then finally combine these separate parts to a complete report paper.
-Ex: The main report.qmd will combine all report sections.
-Planing:
-Contribution: Explain how the two individuals divide their tasks.
-Introduction: Research question, conclusions of the original paper, and our objectives 
-Data: Data sources, cleaning process, and descriptive statistics
-Replication: Experimental design, hypothesis identification, mathematical formulation, reproducibility, robustness
-Re-analysis: New method, rationale for its application, calculation results, and comparison of methods
-Conclusion: Key findings and research limitations
-References / Appendix: Citations, R code, or links to code
+## Reference
+
+Bertrand, M., and Mullainathan, S. (2004).
+"Are Emily and Greg More Employable Than Lakisha and Jamal?
+A Field Experiment on Labor Market Discrimination."
+American Economic Review, 94(4), 991-1013.
