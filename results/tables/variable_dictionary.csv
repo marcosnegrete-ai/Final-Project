@@ -1,0 +1,18 @@
+"Variable","Description","Coding","Missing_N"
+"race","Racial signal of applicant name","w = White; b = African-American",0
+"city","City of job application","c = Chicago; b = Boston",0
+"sex","Gender signal of applicant name","f = Female; m = Male",0
+"kind","Original category code","Original categorical codes; verify meaning",0
+"call","Employer callback indicator","1 = Callback; 0 = No callback",0
+"h","Resume quality indicator","1 = High quality; 0 = Low quality",0
+"education","Education category","Original education category codes",0
+"prevyears","Years of previous work experience","Numeric years",0
+"ofjobs","Number of previous jobs listed","Numeric count",0
+"honors","Honors indicator","1 = Yes; 0 = No",0
+"volunteer","Volunteer experience indicator","1 = Yes; 0 = No",0
+"militaryexp","Military experience indicator","1 = Yes; 0 = No",0
+"computerskills","Computer skills indicator","1 = Yes; 0 = No",0
+"specialskills","Special skills indicator","1 = Yes; 0 = No",0
+"id","Original ID code","Original code; verify meaning",0
+"ad","Original advertisement code","Original code; verify meaning",0
+"adid","Unique job advertisement identifier","Advertisement ID",0

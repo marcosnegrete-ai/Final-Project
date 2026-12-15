@@ -1,10 +1,9 @@
-
 # STAT 156 Final Project
 # Bertrand & Mullainathan (2004)
 # Replication: Table 1
 
 # Load cleaned dataset
-data <- read.csv("Stat 156 - Cleaned Data Set V1.csv")
+data <- read.csv("data/cleaned_data_with_adid.csv")
 
 # Step 1: Calculate callback rates for each group
 callback_white <- mean(data$call[data$race == "w"])
