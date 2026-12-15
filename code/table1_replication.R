@@ -267,7 +267,7 @@ make_row <- function(group_name, d) {
     Difference_pp = round(
       (white_rate - black_rate) * 100, 2
     ),
-    P_Value = round(test$p.value, 4)
+    P_Value = test$p.value
   )
 }
 
